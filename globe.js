@@ -17,7 +17,6 @@
       this.canvas = canvas;
       this.points = points;
       this.onSelect = onSelect;
-      this.tip = document.getElementById('map-tip');
       this.card = document.getElementById('map-card');
       this.search = document.querySelector('.globe-search');
       this.hit = [];
@@ -65,16 +64,7 @@
       this.map.on('mousemove', e => {
         const p = this.pick(e.point);
         this.map.getCanvas().style.cursor = p ? 'pointer' : '';
-        if (!p) { this.tip.hidden = true; return; }
-        const grouped = new Intl.NumberFormat('ru-RU');
-        const fmt = {format: v => Math.abs(Number(v)) < 10000 ? String(v) : grouped.format(v)};
-        this.tip.textContent = p.name.replaceAll('ё','е').replaceAll('Ё','Е') + ' · КИНМ ' + fmt.format(p.k) + '% · ' +
-          (p.guests == null ? 'размещенные не указаны' : fmt.format(p.guests) + ' размещенных');
-        this.tip.hidden = false;
-        this.tip.style.left = Math.min(e.point.x + 12, Math.max(0, host.clientWidth - 290)) + 'px';
-        this.tip.style.top = Math.max(0, e.point.y - 42) + 'px';
       });
-      this.map.on('mouseleave', () => this.tip.hidden = true);
       const overlay = document.createElement('canvas');
       overlay.className = 'ring-overlay';
       overlay.setAttribute('aria-hidden', 'true');
@@ -184,7 +174,6 @@
       this.selected=null;
       this.syncSelection(previousId);
       this.card.hidden=true;
-      this.tip.hidden=true;
       this.drawRings();
     }
     reset() {
@@ -195,7 +184,6 @@
       const previousId=this.selected?.id;
       this.selected=p;
       this.syncSelection(previousId);
-      this.tip.hidden=true;
       this.onSelect(p);
       if(center)this.map.flyTo({center:[p.lon,p.lat],zoom:Math.max(this.map.getZoom(),8),duration:900});
       this.drawRings();

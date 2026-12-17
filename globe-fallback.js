@@ -30,7 +30,6 @@
     constructor(canvas, points, onSelect) {
       this.canvas = canvas; this.ctx = canvas.getContext('2d');
       this.points = points; this.onSelect = onSelect;
-      this.tip = document.getElementById('map-tip');
       this.card = document.getElementById('map-card');
       this.search = document.querySelector('.globe-search');
       this.selected = null; this.hit = []; this.drag = null;
@@ -39,7 +38,7 @@
       canvas.addEventListener('pointerdown', e => {
         if (e.button !== 0) return;
         this.drag = {x:e.clientX, y:e.clientY, lon:this.lon, lat:this.lat, moved:false};
-        canvas.setPointerCapture(e.pointerId); canvas.classList.add('dragging'); this.tip.hidden=true;
+        canvas.setPointerCapture(e.pointerId); canvas.classList.add('dragging');
       });
       canvas.addEventListener('pointermove', e => {
         if (this.drag) {
@@ -50,7 +49,7 @@
             this.lon=wrap(this.drag.lon-dx*scale); this.lat=clamp(this.drag.lat+dy*scale,-85,85);
             this.schedule();
           }
-        } else if (e.pointerType === 'mouse') this.hover(e);
+        }
       });
       canvas.addEventListener('pointerup', e => {
         if (this.drag && !this.drag.moved) {
@@ -60,7 +59,6 @@
         this.drag=null; canvas.classList.remove('dragging');
       });
       canvas.addEventListener('pointercancel', () => {this.drag=null;canvas.classList.remove('dragging');});
-      canvas.addEventListener('pointerleave', () => {this.tip.hidden=true;});
       canvas.addEventListener('wheel', e => {
         const zone = canvas.getBoundingClientRect();
         if (e.clientY > zone.bottom - Math.max(140, zone.height * .24) && !e.ctrlKey) return;
@@ -73,7 +71,7 @@
       });
     }
     reset() {this.lon=90;this.lat=56;this.zoom=1;this.selected=null;this.card.hidden=true;this.resize();}
-    clearSelection() {this.selected=null;this.card.hidden=true;this.tip.hidden=true;this.schedule();}
+    clearSelection() {this.selected=null;this.card.hidden=true;this.schedule();}
     resize() {
       const r=this.canvas.getBoundingClientRect(), dpr=Math.min(window.devicePixelRatio||1,2);
       if(!r.width || !r.height)return;
@@ -85,7 +83,7 @@
     select(p, center=true) {
       this.selected=p;
       if(center && Number.isFinite(p.lat) && Number.isFinite(p.lon)){this.lat=clamp(p.lat,-85,85);this.lon=p.lon;this.zoom=Math.max(this.zoom,3.2);}
-      this.tip.hidden=true;this.onSelect(p);this.schedule();
+      this.onSelect(p);this.schedule();
     }
     schedule() {
       if(this.frame)return;
@@ -202,14 +200,6 @@
       let best=null, dist=Infinity;
       for(const q of this.hit){const d=(q.x-x)**2+(q.y-y)**2;const limit=Math.max(9,q.r+5);if(d<=limit*limit && d<dist){dist=d;best=q.p;}}
       return best;
-    }
-    hover(e) {
-      const p=this.nearest(e.clientX,e.clientY);
-      if(!p){this.tip.hidden=true;return;}
-      const rect=this.canvas.getBoundingClientRect();
-      this.tip.textContent=p.name.replaceAll('ё','е').replaceAll('Ё','Е')+' · КИНМ '+p.k.toFixed(2).replace('.',',')+'% · '+(p.guests===null?'число размещенных не указано':(p.guests<10000?String(p.guests):new Intl.NumberFormat('ru-RU').format(p.guests))+' размещенных');
-      this.tip.hidden=false;this.tip.style.left=clamp(e.clientX-rect.left+10,0,Math.max(0,this.w-300))+'px';
-      this.tip.style.top=Math.max(0,e.clientY-rect.top-32)+'px';
     }
   };
 })();

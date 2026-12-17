@@ -7,12 +7,12 @@
   <link rel="icon" href="star.svg" type="image/svg+xml">
   <meta name="description" content="Исследование загрузки коллективных средств размещения России по данным Росстата за 2025 год.">
   <title>Где в России пустуют гостиницы — Урбаника</title>
-  <link rel="stylesheet" href="styles.css?v=20261217-13">
+  <link rel="stylesheet" href="styles.css?v=20261217-14">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.16.0/dist/maplibre-gl.css">
   <script defer src="https://unpkg.com/maplibre-gl@5.16.0/dist/maplibre-gl.js"></script>
   <script defer src="data.js"></script>
-  <script defer src="globe-fallback.js?v=20261217-9"></script>
-  <script defer src="globe.js?v=20261217-9"></script>
+  <script defer src="globe-fallback.js?v=20261217-10"></script>
+  <script defer src="globe.js?v=20261217-10"></script>
   <script defer src="app.js?v=20261217-13"></script>
   <!-- Yandex.Metrika counter -->
   <script type="text/javascript">
@@ -31,7 +31,7 @@
   <a class="skip" href="#main">К содержанию</a>
   <header class="header" aria-label="Основная навигация">
     <div class="header-inner">
-      <a class="brand" href="#map" aria-label="Урбаника Исследования, к глобусу">Урбаника<span>.</span> <em>Исследования</em></a>
+      <a class="brand" href="#map" aria-label="Урбаника. Исследования, к глобусу">Урбаника. <span>Исследования</span></a>
       <nav aria-label="Разделы исследования">
         <a href="#findings">Главные выводы</a>
         <a href="#method">Методология</a>
@@ -43,7 +43,6 @@
       <div class="globe-panel" id="map">
         <div class="canvas-wrap">
           <canvas id="globe" tabindex="0" aria-label="Интерактивный глобус с населенными пунктами России. Стрелки вращают глобус, плюс и минус меняют масштаб."></canvas>
-          <div id="map-tip" class="map-tip" hidden></div>
           <div id="map-card" class="map-card" hidden></div>
         </div>
         <div class="shell hero-layer">
