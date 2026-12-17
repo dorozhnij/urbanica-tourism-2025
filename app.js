@@ -106,10 +106,6 @@
   millionRows.sort((a,b)=>b.k-a.k||a.name.localeCompare(b.name,'ru'));
   document.getElementById('million-rows').innerHTML=millionRows.map((r,i)=>
     '<tr><td>'+(i+1)+'</td><td>'+cityLabel(r)+'</td><td>'+score(r.k)+'</td></tr>').join('');
-  const foreignRows=data.filter(r=>r.city&&r.pop>100000&&r.guests>0&&r.foreign!==null)
-    .sort((a,b)=>b.foreign/b.guests-a.foreign/a.guests || b.guests-a.guests || a.name.localeCompare(b.name,'ru')).slice(0,10);
-  document.getElementById('foreign-rows').innerHTML=foreignRows.map((r,i)=>
-    '<tr><td>'+(i+1)+'</td><td>'+cityLabel(r)+'</td><td>'+score(100*r.foreign/r.guests)+'</td></tr>').join('');
   const sizeGroups=[
     {label:'100–9999 жителей',min:100,max:10000},
     {label:'10–99 тыс. жителей',min:10000,max:100000},
@@ -129,26 +125,4 @@
     '% в пунктах до 10 тыс. жителей до '+dec(sizeStats[3].median)+'% в городах-миллионниках. '+
     'Загрузка ниже 30% встречается у '+dec(100*sizeStats[0].under30/sizeStats[0].n)+
     '% малых пунктов и у '+dec(100*sizeStats[3].under30/sizeStats[3].n)+'% миллионников.';
-  const regionGroups=new Map();
-  for(const r of data.filter(r=>r.pop>=100&&r.guests>0)){
-    if(!regionGroups.has(r.region))regionGroups.set(r.region,[]);
-    regionGroups.get(r.region).push(r);
-  }
-  const regionCards=[...regionGroups].map(([region,rows])=>({
-    region,rows:rows.sort((a,b)=>b.guests/b.pop-a.guests/a.pop||b.guests-a.guests||a.name.localeCompare(b.name,'ru')).slice(0,3)
-  })).sort((a,b)=>a.region.localeCompare(b.region,'ru'));
-  const regionSearch=document.getElementById('region-search');
-  function renderRegionCards(){
-    const query=norm(regionSearch.value);
-    const visible=regionCards.filter(group=>norm(group.region).includes(query));
-    document.getElementById('region-count').textContent=query?'Найдено: '+visible.length+' из '+regionCards.length:'Регионов: '+regionCards.length;
-    document.getElementById('region-grid').innerHTML=visible.length?visible.map(group=>
-      '<article class="region-card"><h3>'+esc(group.region)+'</h3><ol>'+group.rows.map((r,i)=>
-      '<li><span class="region-rank">'+(i+1)+'</span><div class="region-place">'+cityLabel(r)+
-      '<small>Размещено '+fmt.format(r.guests)+' · жителей '+fmt.format(r.pop)+'</small></div>'+ 
-      '<b class="region-ratio">'+dec(r.guests/r.pop,2)+'×</b></li>').join('')+'</ol></article>').join(''):
-      '<p class="region-empty">Регион не найден</p>';
-  }
-  regionSearch.addEventListener('input',renderRegionCards);
-  renderRegionCards();
 })();

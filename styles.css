@@ -165,7 +165,7 @@ table{letter-spacing:.01em}
 .expert-quote__placeholder{color:var(--muted);font-size:18px;line-height:1.6}
 @media(max-width:680px){.expert-quote{padding-left:18px}.expert-quote__author{gap:14px}.expert-quote__author img{width:60px;height:60px}.expert-quote__author strong{font-size:18px}.expert-quote__placeholder{font-size:16px}}
 
-#million .section-head,#guests .section-head{max-width:980px}
+#million .section-head{max-width:980px}
 .ranking-table,.size-table{max-width:980px;border:0;border-radius:0;box-shadow:none;background:transparent}
 .ranking-table table{table-layout:fixed}
 .ranking-table th:first-child,.ranking-table td:first-child{width:56px}
@@ -205,25 +205,3 @@ table{letter-spacing:.01em}
 .map-card__metric b{font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 .map-card__metric--load b{font-size:21px;color:var(--accent)}
 .map-card__metric:last-child{padding-bottom:0}
-
-.region-tools{max-width:980px;display:flex;align-items:center;justify-content:space-between;gap:16px;margin:18px 0 26px}
-.region-tools input{width:min(360px,100%);height:45px;padding:0 15px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:15px}
-.region-tools span{color:var(--muted);font-size:13px;white-space:nowrap}
-.region-grid{max-width:980px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:42px;row-gap:14px}
-.region-card{min-width:0;padding:20px 0 10px;border-top:1px solid #d5ded8}
-.region-card h3{margin:0 0 10px;font-size:21px;line-height:1.2;letter-spacing:0}
-.region-card ol{margin:0;padding:0;list-style:none}
-.region-card li{display:grid;grid-template-columns:22px minmax(0,1fr) 76px;align-items:start;gap:8px;padding:9px 0;border-top:1px solid #e8ece8}
-.region-card li:first-child{border-top:0}
-.region-rank{padding-top:2px;color:var(--muted);font-size:13px}
-.region-place{min-width:0;line-height:1.25}
-.region-place .row-label{font-size:15px}
-.region-place small{display:block;margin-top:3px;color:var(--muted);font-size:12px;line-height:1.3}
-.region-ratio{text-align:right;color:var(--deep);font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.region-empty{grid-column:1/-1;color:var(--muted)}
-@media(max-width:680px){
-  .region-tools{align-items:stretch;flex-direction:column;gap:8px}
-  .region-tools input{width:100%}
-  .region-grid{grid-template-columns:1fr;row-gap:8px}
-  .region-card{padding-top:16px}
-}

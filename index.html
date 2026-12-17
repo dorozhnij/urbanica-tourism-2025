@@ -7,13 +7,13 @@
   <link rel="icon" href="star.svg" type="image/svg+xml">
   <meta name="description" content="Исследование загрузки коллективных средств размещения России по данным Росстата за 2025 год.">
   <title>Где в России пустуют гостиницы — Урбаника</title>
-  <link rel="stylesheet" href="styles.css?v=20261217-12">
+  <link rel="stylesheet" href="styles.css?v=20261217-13">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.16.0/dist/maplibre-gl.css">
   <script defer src="https://unpkg.com/maplibre-gl@5.16.0/dist/maplibre-gl.js"></script>
   <script defer src="data.js"></script>
   <script defer src="globe-fallback.js?v=20261217-9"></script>
   <script defer src="globe.js?v=20261217-9"></script>
-  <script defer src="app.js?v=20261217-12"></script>
+  <script defer src="app.js?v=20261217-13"></script>
   <!-- Yandex.Metrika counter -->
   <script type="text/javascript">
     (function(m,e,t,r,i,k,a){
@@ -67,36 +67,22 @@
       </div>
     </section>
     <section class="section shell findings" id="findings">
-      <div class="section-head"><h2>Пять главных выводов</h2></div>
+      <div class="section-head"><h2>Три главных вывода</h2></div>
       <ol class="findings-list">
         <li><span class="finding-no">1</span><div><h3>В большинстве городов и сел гостиницы загружены менее чем на треть</h3><p>У 964 из 1416 исследованных населенных пунктов коэффициент загрузки ниже 30%.</p></div><a href="#method" aria-label="К методологии">↗</a></li>
-        <li><span class="finding-no">2</span><div><h3>Москва лидирует среди городов-миллионников</h3><p>Коэффициент загрузки средств размещения Москвы составляет 46,7%. Почти столько же у Перми — 46,4%. Петербург с показателем 37,8% находится в середине рейтинга.</p></div><a href="#million" aria-label="К рейтингу миллионников">↗</a></li>
-        <li><span class="finding-no">3</span><div><h3>Благовещенск, Мытищи и Реутов лидируют по доле иностранцев среди размещенных</h3><p>В городах с населением свыше 100 тыс. человек доля иностранных граждан составляет 29,2% в Благовещенске, 24,6% в Мытищах и 24,3% в Реутове.</p></div><a href="#guests" aria-label="К рейтингу иностранных гостей">↗</a></li>
-        <li><span class="finding-no">4</span><div><h3>В туристических центрах число размещенных кратно превышает население</h3><p>В Эстосадке при 2270 жителях за год было почти миллион размещенных — около 400 на жителя. В Чернолучинском — 323 тыс. размещенных при 1549 жителях, около 208 на жителя. В Сириусе — 1,25 млн при 13 115 жителях, около 95 на жителя.</p></div><a href="#regions" aria-label="К туристическим точкам регионов">↗</a></li>
-        <li><span class="finding-no">5</span><div><h3>Чем крупнее населенный пункт, тем выше загрузка мест</h3><p>Медианная загрузка растет от 16,5% в пунктах с населением до 10 тыс. человек до 35,0% в городах-миллионниках.</p></div><a href="#size" aria-label="К сравнению по численности населения">↗</a></li>
+        <li><span class="finding-no">2</span><div><h3>Чем крупнее населенный пункт, тем выше загрузка мест</h3><p>Медианная загрузка растет от 16,5% в пунктах с населением до 10 тыс. человек до 35,0% в городах-миллионниках.</p></div><a href="#size" aria-label="К сравнению по численности населения">↗</a></li>
+        <li><span class="finding-no">3</span><div><h3>Москва лидирует среди городов-миллионников</h3><p>Коэффициент загрузки средств размещения Москвы составляет 46,7%. Почти столько же у Перми — 46,4%. Петербург с показателем 37,8% находится в середине рейтинга.</p></div><a href="#million" aria-label="К рейтингу миллионников">↗</a></li>
       </ol>
-    </section>
-    <section class="section shell" id="million">
-      <div class="section-head"><h2>Рейтинг городов-миллионников</h2><p>Годовая загрузка мест в 2025 году, %</p></div>
-      <div class="table-wrap ranking-table"><table><thead><tr><th>№</th><th>Город</th><th>Загрузка мест, %</th></tr></thead><tbody id="million-rows"></tbody></table></div>
-      <p class="footnote">Для Уфы и Челябинска показатель загрузки мест не опубликован.</p>
-    </section>
-    <section class="section muted-section" id="guests">
-      <div class="shell">
-        <div class="section-head"><h2>Где выше доля иностранцев</h2><p>Топ-10 городов по доле иностранных граждан среди размещенных в коллективных средствах размещения за 2025 год. Взяты города с населением свыше 100 тыс. человек.</p></div>
-        <div class="table-wrap ranking-table"><table><thead><tr><th>№</th><th>Город</th><th>Доля иностранцев, %</th></tr></thead><tbody id="foreign-rows"></tbody></table></div>
-      </div>
     </section>
     <section class="section shell" id="size">
       <div class="section-head"><h2>Чем меньше население, тем меньше и процент загрузки</h2><p id="size-summary"></p></div>
       <div class="table-wrap size-table"><table><thead><tr><th>Численность населения</th><th>Медианная загрузка</th></tr></thead><tbody id="size-rows"></tbody></table></div>
       <p class="footnote">Группы составлены по численности населения переписи 2020–2021 годов. В расчет вошли населенные пункты от 100 жителей с опубликованным КИНМ за 2025 год.</p>
     </section>
-    <section class="section shell" id="regions">
-      <div class="section-head"><h2>Туристические точки регионов</h2><p>Сравнили число размещенных за 2025 год с численностью населения и нашли туристические точки каждого региона — по числу размещений на жителя.</p></div>
-      <div class="region-tools"><label class="sr-only" for="region-search">Найти регион</label><input id="region-search" type="search" placeholder="Найти регион" autocomplete="off" aria-controls="region-grid"><span id="region-count" aria-live="polite"></span></div>
-      <div id="region-grid" class="region-grid"></div>
-      <p class="footnote">В каждом регионе показаны до трех населенных пунктов от 100 жителей с наибольшим числом размещений на жителя. Число размещенных учитывает повторные поездки одного человека. В шести регионах сопоставлены менее трех пунктов.</p>
+    <section class="section shell" id="million">
+      <div class="section-head"><h2>Рейтинг городов-миллионников</h2><p>Годовая загрузка мест в 2025 году, %</p></div>
+      <div class="table-wrap ranking-table"><table><thead><tr><th>№</th><th>Город</th><th>Загрузка мест, %</th></tr></thead><tbody id="million-rows"></tbody></table></div>
+      <p class="footnote">Для Уфы и Челябинска показатель загрузки мест не опубликован.</p>
     </section>
     <section class="section expert-commentary" id="commentary" aria-label="Комментарий Федора Конькова">
       <div class="shell">
