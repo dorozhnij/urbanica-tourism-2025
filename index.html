@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f5f3">
+  <link rel="icon" href="star.svg" type="image/svg+xml">
+  <meta name="description" content="Исследование загрузки коллективных средств размещения России по данным Росстата за 2025 год.">
+  <title>Где в России пустуют гостиницы — Урбаника</title>
+  <link rel="stylesheet" href="styles.css?v=20261217-12">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.16.0/dist/maplibre-gl.css">
+  <script defer src="https://unpkg.com/maplibre-gl@5.16.0/dist/maplibre-gl.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="globe-fallback.js?v=20261217-9"></script>
+  <script defer src="globe.js?v=20261217-9"></script>
+  <script defer src="app.js?v=20261217-12"></script>
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+      m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+      m[i].l=1*new Date();
+      for (var j=0; j<document.scripts.length; j++) {if (document.scripts[j].src===r) {return;}}
+      k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a);
+    })(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=115055868','ym');
+    ym(115055868,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
+  </script>
+  <!-- /Yandex.Metrika counter -->
+</head>
+<body>
+  <noscript><div><img src="https://mc.yandex.ru/watch/115055868" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="header" aria-label="Основная навигация">
+    <div class="header-inner">
+      <a class="brand" href="#map" aria-label="Урбаника Исследования, к глобусу">Урбаника<span>.</span> <em>Исследования</em></a>
+      <nav aria-label="Разделы исследования">
+        <a href="#findings">Главные выводы</a>
+        <a href="#method">Методология</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="globe-panel" id="map">
+        <div class="canvas-wrap">
+          <canvas id="globe" tabindex="0" aria-label="Интерактивный глобус с населенными пунктами России. Стрелки вращают глобус, плюс и минус меняют масштаб."></canvas>
+          <div id="map-tip" class="map-tip" hidden></div>
+          <div id="map-card" class="map-card" hidden></div>
+        </div>
+        <div class="shell hero-layer">
+          <div class="hero-copy">
+            <h1>Где в России пустуют гостиницы</h1>
+            <p class="hero-sub">Площадь круга — число размещенных за год, длина кольца — годовая загрузка мест, 2025 год</p>
+            <div class="globe-search">
+              <label class="sr-only" for="map-search">Найти населенный пункт</label>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <input id="map-search" type="search" placeholder="Найти населенный пункт" autocomplete="off" aria-controls="search-results">
+              <div id="search-results" class="search-results" hidden></div>
+            </div>
+          </div>
+          <a class="map-scroll-exit" href="#findings" aria-label="Перейти к исследованию">К исследованию <b aria-hidden="true">↓</b></a>
+          <div class="map-controls" aria-label="Управление глобусом">
+            <button type="button" id="zoom-in" aria-label="Приблизить">+</button>
+            <button type="button" id="zoom-out" aria-label="Отдалить">−</button>
+            <button type="button" id="reset-map" aria-label="Вернуть исходный вид">↺</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section shell findings" id="findings">
+      <div class="section-head"><h2>Пять главных выводов</h2></div>
+      <ol class="findings-list">
+        <li><span class="finding-no">1</span><div><h3>В большинстве городов и сел гостиницы загружены менее чем на треть</h3><p>У 964 из 1416 исследованных населенных пунктов коэффициент загрузки ниже 30%.</p></div><a href="#method" aria-label="К методологии">↗</a></li>
+        <li><span class="finding-no">2</span><div><h3>Москва лидирует среди городов-миллионников</h3><p>Коэффициент загрузки средств размещения Москвы составляет 46,7%. Почти столько же у Перми — 46,4%. Петербург с показателем 37,8% находится в середине рейтинга.</p></div><a href="#million" aria-label="К рейтингу миллионников">↗</a></li>
+        <li><span class="finding-no">3</span><div><h3>Благовещенск, Мытищи и Реутов лидируют по доле иностранцев среди размещенных</h3><p>В городах с населением свыше 100 тыс. человек доля иностранных граждан составляет 29,2% в Благовещенске, 24,6% в Мытищах и 24,3% в Реутове.</p></div><a href="#guests" aria-label="К рейтингу иностранных гостей">↗</a></li>
+        <li><span class="finding-no">4</span><div><h3>В туристических центрах число размещенных кратно превышает население</h3><p>В Эстосадке при 2270 жителях за год было почти миллион размещенных — около 400 на жителя. В Чернолучинском — 323 тыс. размещенных при 1549 жителях, около 208 на жителя. В Сириусе — 1,25 млн при 13 115 жителях, около 95 на жителя.</p></div><a href="#regions" aria-label="К туристическим точкам регионов">↗</a></li>
+        <li><span class="finding-no">5</span><div><h3>Чем крупнее населенный пункт, тем выше загрузка мест</h3><p>Медианная загрузка растет от 16,5% в пунктах с населением до 10 тыс. человек до 35,0% в городах-миллионниках.</p></div><a href="#size" aria-label="К сравнению по численности населения">↗</a></li>
+      </ol>
+    </section>
+    <section class="section shell" id="million">
+      <div class="section-head"><h2>Рейтинг городов-миллионников</h2><p>Годовая загрузка мест в 2025 году, %</p></div>
+      <div class="table-wrap ranking-table"><table><thead><tr><th>№</th><th>Город</th><th>Загрузка мест, %</th></tr></thead><tbody id="million-rows"></tbody></table></div>
+      <p class="footnote">Для Уфы и Челябинска показатель загрузки мест не опубликован.</p>
+    </section>
+    <section class="section muted-section" id="guests">
+      <div class="shell">
+        <div class="section-head"><h2>Где выше доля иностранцев</h2><p>Топ-10 городов по доле иностранных граждан среди размещенных в коллективных средствах размещения за 2025 год. Взяты города с населением свыше 100 тыс. человек.</p></div>
+        <div class="table-wrap ranking-table"><table><thead><tr><th>№</th><th>Город</th><th>Доля иностранцев, %</th></tr></thead><tbody id="foreign-rows"></tbody></table></div>
+      </div>
+    </section>
+    <section class="section shell" id="size">
+      <div class="section-head"><h2>Чем меньше население, тем меньше и процент загрузки</h2><p id="size-summary"></p></div>
+      <div class="table-wrap size-table"><table><thead><tr><th>Численность населения</th><th>Медианная загрузка</th></tr></thead><tbody id="size-rows"></tbody></table></div>
+      <p class="footnote">Группы составлены по численности населения переписи 2020–2021 годов. В расчет вошли населенные пункты от 100 жителей с опубликованным КИНМ за 2025 год.</p>
+    </section>
+    <section class="section shell" id="regions">
+      <div class="section-head"><h2>Туристические точки регионов</h2><p>Сравнили число размещенных за 2025 год с численностью населения и нашли туристические точки каждого региона — по числу размещений на жителя.</p></div>
+      <div class="region-tools"><label class="sr-only" for="region-search">Найти регион</label><input id="region-search" type="search" placeholder="Найти регион" autocomplete="off" aria-controls="region-grid"><span id="region-count" aria-live="polite"></span></div>
+      <div id="region-grid" class="region-grid"></div>
+      <p class="footnote">В каждом регионе показаны до трех населенных пунктов от 100 жителей с наибольшим числом размещений на жителя. Число размещенных учитывает повторные поездки одного человека. В шести регионах сопоставлены менее трех пунктов.</p>
+    </section>
+    <section class="section expert-commentary" id="commentary" aria-label="Комментарий Федора Конькова">
+      <div class="shell">
+        <figure class="expert-quote">
+          <div class="expert-quote__author">
+            <img src="fedor-konkov.png" alt="Федор Коньков" width="72" height="72" loading="lazy">
+            <div><strong>Федор Коньков</strong><span>Управляющий партнер ИТП «Урбаника»</span></div>
+          </div>
+          <p class="expert-quote__placeholder">Здесь будет комментарий Федора Конькова.</p>
+        </figure>
+      </div>
+    </section>
+    <section class="section muted-section" id="method">
+      <div class="shell method">
+        <div class="section-head"><h2>Методология</h2></div>
+        <p>Коэффициент использования наличных мест (коэффициент загрузки) рассчитывается как число ночевок / (число мест × 365) × 100%. На карте показан опубликованный Росстатом годовой коэффициент. Он относится к местам, а не к проданным номерам. Число мест может отражать состояние фонда на конец года. Доля размещенных граждан соответствующей категории рассчитывается как их число, деленное на общее число размещенных. Число размещенных за год сопоставлено с населением по ВПН 2020–2021 годов; записи сопоставлены по ОКТМО и названию. Данные охватывают коллективные средства размещения, в том числе гостиницы, санатории и другие специализированные объекты. Низкая годовая загрузка может быть связана с сезонностью или с использованием туристами неофициальных средств размещения, представленных на агрегаторах. На глобусе доступны только населенные пункты с опубликованным КИНМ и координатами.</p>
+        <p class="source-links"><a href="https://rosstat.gov.ru/storage/mediabank/met_462-09092025.pdf">Методология Росстата</a><a href="https://rosstat.gov.ru/storage/mediabank/Platnoe_obsluj_2025.pdf#page=75">Определения Росстата</a><a href="https://rosstat.gov.ru/vpn/2020">Перепись населения · Росстат</a><a href="https://tochno.st/allsettlements">Координаты · «Если быть точным»</a></p>
+      </div>
+    </section>
+  </main>
+  <footer class="research-footer">
+    <div class="shell research-footer__main">
+      <a class="research-footer__mark" href="#top">Урбаника. Исследования</a>
+      <nav class="research-footer__nav" aria-label="Разделы исследования">
+        <a href="#map">Карта</a>
+        <a href="#findings">Главные выводы</a>
+        <a href="#method">Методология</a>
+        <a href="https://urbanica-ranking.ru/">Больше исследований</a>
+      </nav>
+    </div>
+    <div class="shell research-footer__meta">
+      <a href="https://t.me/urbanica_spb">Telegram-канал Урбаники</a>
+      <a href="https://urbanica-ranking.ru/agglomerations/policy.html">Политика в отношении обработки персональных данных</a>
+      <a href="https://urbanica-ranking.ru/agglomerations/about.html">ИТП «Урбаника» · ИНН 7840413341 · ОГРН 1097847144856</a>
+    </div>
+  </footer>
+</body>
+</html>

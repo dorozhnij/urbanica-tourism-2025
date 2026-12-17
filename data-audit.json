@@ -1,0 +1,12 @@
+{
+  "records": 6337,
+  "kinm": 1416,
+  "mapped_kinm": 1415,
+  "population_and_guests": 1401,
+  "city_rf_share": 591,
+  "city_foreign_share": 364,
+  "audit": {
+    "unique_name_region_fallback": 48,
+    "unmatched_or_ambiguous": 183
+  }
+}
