@@ -3,6 +3,7 @@
   if (!window.maplibregl) return;
   const COLOR = '#f46b45';
   const TRACK = 'rgba(244,107,69,.25)';
+  const CIRCLE_SCALE = .68;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const maxGuests = Math.max(1, ...(window.TOURISM_DATA || []).map(p => p.guests || 0));
   // Marker area grows linearly with annual placements, with a small visibility floor.
@@ -10,7 +11,7 @@
     const min = ring ? 6 : 3;
     const max = ring ? 40 : 30;
     const share = Math.max(0, guests || 0) / maxGuests;
-    return Math.sqrt(min * min + (max * max - min * min) * share);
+    return Math.sqrt(min * min + (max * max - min * min) * share) * (ring ? 1 : CIRCLE_SCALE);
   };
   window.TourGlobe = class {
     constructor(canvas, points, onSelect) {

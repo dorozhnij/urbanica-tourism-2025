@@ -5,12 +5,13 @@
   const wrap = x => ((x + 180) % 360 + 360) % 360 - 180;
   const ORANGE = '#f46b45';
   const TRACK = 'rgba(244,107,69,.23)';
+  const CIRCLE_SCALE = .68;
   const maxGuests = Math.max(1, ...(window.TOURISM_DATA || []).map(p => p.guests || 0));
   // A cube-root scale keeps small settlements visible while preserving size order.
   function markerRadius(guests, rings) {
     const min = rings ? 6 : 3;
     const max = rings ? 40 : 30;
-    return Math.sqrt(min * min + (max * max - min * min) * Math.max(0, guests || 0) / maxGuests);
+    return Math.sqrt(min * min + (max * max - min * min) * Math.max(0, guests || 0) / maxGuests) * (rings ? 1 : CIRCLE_SCALE);
   }
   function drawRing(ctx, x, y, radius, pct, focused=false) {
     const width = focused ? Math.max(3, radius * .24) : Math.max(2, radius * .16);
