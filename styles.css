@@ -155,12 +155,11 @@ body{letter-spacing:.01em}
 h3,.findings-list h3,.intro-inner p{letter-spacing:.005em}
 table{letter-spacing:.01em}
 .low-load .section-head{max-width:900px}
-.low-load__reasons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:35px}
+.low-load__reasons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;margin-top:35px}
 .low-load__reasons>div{border-top:2px solid var(--accent);padding-top:17px}
 .low-load__reasons h3{margin-bottom:10px;font-size:23px;letter-spacing:0}
 .low-load__reasons p{color:var(--muted);font-size:15px;line-height:1.55}
-.low-load__sources{margin-top:30px;color:var(--muted);font-size:13px}
-.low-load__sources a{color:var(--deep);text-decoration:underline;text-underline-offset:3px}
+.low-load__reasons a{color:var(--deep);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:800px){.low-load__reasons{grid-template-columns:1fr;gap:26px}}
 .region-concentration{max-width:980px;margin-top:45px}
 .size-explanation{max-width:980px;margin-top:38px}
