@@ -107,10 +107,10 @@
   document.getElementById('million-rows').innerHTML=millionRows.map((r,i)=>
     '<tr><td>'+(i+1)+'</td><td>'+cityLabel(r)+'</td><td>'+score(r.k)+'</td></tr>').join('');
   const sizeGroups=[
-    {label:'100–9999 жителей',min:100,max:10000},
-    {label:'10–99 тыс. жителей',min:10000,max:100000},
-    {label:'100–999 тыс. жителей',min:100000,max:1000000},
-    {label:'1 млн и более',min:1000000,max:Infinity}
+    {label:'Малые населенные пункты',min:100,max:10000},
+    {label:'Средние населенные пункты',min:10000,max:100000},
+    {label:'Крупные населенные пункты',min:100000,max:1000000},
+    {label:'Города-миллионники',min:1000000,max:Infinity}
   ];
   const sizeStats=sizeGroups.map(group=>{
     const values=data.filter(r=>r.k!==null&&r.pop>=group.min&&r.pop<group.max)

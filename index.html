@@ -7,13 +7,13 @@
   <link rel="icon" href="star.svg" type="image/svg+xml">
   <meta name="description" content="Исследование загрузки коллективных средств размещения России по данным Росстата за 2025 год.">
   <title>Где в России пустуют гостиницы — Урбаника</title>
-  <link rel="stylesheet" href="styles.css?v=20261218-6">
+  <link rel="stylesheet" href="styles.css?v=20261218-7">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.16.0/dist/maplibre-gl.css">
   <script defer src="https://unpkg.com/maplibre-gl@5.16.0/dist/maplibre-gl.js"></script>
   <script defer src="data.js"></script>
   <script defer src="globe-fallback.js?v=20261217-10"></script>
   <script defer src="globe.js?v=20261217-10"></script>
-  <script defer src="app.js?v=20261217-13"></script>
+  <script defer src="app.js?v=20261218-1"></script>
   <!-- Yandex.Metrika counter -->
   <script type="text/javascript">
     (function(m,e,t,r,i,k,a){
@@ -84,7 +84,7 @@
     </section>
     <section class="section shell" id="size">
       <div class="section-head"><h2>Чем меньше население, тем меньше и процент загрузки</h2><p id="size-summary"></p></div>
-      <div class="table-wrap size-table"><table><thead><tr><th>Численность населения</th><th>Медианная загрузка</th></tr></thead><tbody id="size-rows"></tbody></table></div>
+      <div class="table-wrap size-table"><table><thead><tr><th>Размер населенного пункта</th><th>Медианная загрузка</th></tr></thead><tbody id="size-rows"></tbody></table></div>
       <div class="size-explanation">
         <h3>Почему малые пункты загружены слабее</h3>
         <p>В нашей выборке загрузка ниже 30% встречается у 79,3% пунктов с населением от 100 до 9999 жителей. Численность населения связана с загрузкой, но сама по себе не объясняет ее. Литература подсказывает четыре возможных механизма.</p>
@@ -96,7 +96,7 @@
         </div>
         <p class="size-explanation__note">Эти механизмы помогают интерпретировать различия между группами, но не доказывают причину низкой загрузки в каждом конкретном населенном пункте.</p>
       </div>
-      <p class="footnote">Группы составлены по численности населения переписи 2020–2021 годов. В расчет вошли населенные пункты от 100 жителей с опубликованным КИНМ за 2025 год.</p>
+      <p class="footnote">Размер определен по переписи 2020–2021 годов: малые пункты — 100–9999 жителей, средние — 10–99 тыс., крупные — 100–999 тыс., миллионники — от 1 млн. Это укрупненная группировка исследования, а не <a href="https://www.frcds.ru/wp-content/uploads/2026/10/SP-42.13330.2026.pdf#page=17" target="_blank" rel="noopener noreferrer">официальные категории городских и сельских пунктов</a>. В расчет вошли пункты с опубликованным КИНМ за 2025 год.</p>
       <div class="region-concentration">
         <h3>Почти половина размещений приходится на пять регионов</h3>
         <p>По отдельной сводке числа размещенных за 2025 год, в пяти ведущих регионах зафиксировано 35 236 144 размещения — 47,5% от общего числа. Остальные 52,5% распределены между 74 регионами. Это показывает территориальную концентрацию размещений, но не долю крупных гостиничных компаний на рынке.</p>
