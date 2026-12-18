@@ -154,6 +154,9 @@ body{letter-spacing:.01em}
 .section-head h2{letter-spacing:.005em}
 h3,.findings-list h3,.intro-inner p{letter-spacing:.005em}
 table{letter-spacing:.01em}
+.theory-intro{max-width:760px;line-height:1.55}
+.theory-intro a,.findings-list .finding-comment a{font-size:inherit;color:var(--deep);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.findings-list .finding-comment{margin-top:11px;color:#414b4a}
 
 .expert-commentary{background:#fafaf8;border-block:1px solid var(--line)}
 .expert-quote{max-width:760px;margin:0;padding-left:30px;border-left:4px solid var(--accent)}
