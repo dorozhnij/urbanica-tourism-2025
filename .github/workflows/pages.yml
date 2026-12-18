@@ -27,7 +27,7 @@ jobs:
       - name: Prepare site files
         run: |
           mkdir -p _site
-          cp index.html styles.css app.js globe.js globe-fallback.js data.js fedor-konkov.png star.svg _site/
+          cp index.html styles.css app.js globe.js globe-fallback.js data.js fedor-konkov.png star.svg preview_russia.png _site/
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload site

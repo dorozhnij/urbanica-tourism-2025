@@ -263,5 +263,6 @@ th,td{border-bottom:0}
 
 /* Branding and footer links use black; the section name stays orange. */
 .header a.brand[href],.header nav a[href],.research-footer,.research-footer a[href]{color:#000!important}
+.research-footer__mark span{color:var(--accent)}
 .header a.brand[href] span{color:#FE6543!important}
 .low-load__analysis>p+p{margin-top:16px}
