@@ -35,6 +35,8 @@
     if(button)locate(byId.get(button.dataset.locate));
   });
   const search=document.getElementById('map-search'), results=document.getElementById('search-results');
+  const mapPanel=document.getElementById('map');
+  const syncSearchLayout=()=>mapPanel.classList.toggle('search-active',document.activeElement===search||Boolean(search.value.trim()));
   const searchHint='Найти населенный пункт';
   const hintNames=[...new Set(points.map(r=>plain(r.name)).filter(name=>name.length>=3&&name.length<=32))];
   let hintTimer, hintIndex=-1, hintRun=0;
@@ -70,9 +72,9 @@
     }
     hintTimer=setTimeout(nextName,700);
   }
-  search.addEventListener('focus',stopHint);
-  search.addEventListener('blur',startHint);
-  search.addEventListener('input',()=>{if(search.value)stopHint();});
+  search.addEventListener('focus',()=>{stopHint();syncSearchLayout();});
+  search.addEventListener('blur',()=>{startHint();syncSearchLayout();});
+  search.addEventListener('input',()=>{if(search.value)stopHint();syncSearchLayout();});
   document.addEventListener('visibilitychange',()=>document.hidden?stopHint():startHint());
   startHint();
   function searchUpdate(){

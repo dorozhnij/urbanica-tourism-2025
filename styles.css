@@ -271,4 +271,13 @@ th,td{border-bottom:0}
 .canvas-wrap .tile-map,.canvas-wrap canvas#globe{opacity:0;transition:opacity 900ms ease}
 .canvas-wrap .tile-map.is-visible,.canvas-wrap canvas#globe.is-visible{opacity:1}
 @media(prefers-reduced-motion:reduce){.canvas-wrap .tile-map,.canvas-wrap canvas#globe{opacity:1;transition:none}}
+@media(max-width:680px){
+  .hero-copy{transition:padding-top .34s ease}
+  .hero-copy h1{max-width:100%;max-height:160px;overflow:hidden;font-size:clamp(29px,7.3vw,35px);line-height:1.06;letter-spacing:-.02em;text-wrap:balance;transition:opacity .28s ease,transform .34s ease,max-height .34s ease}
+  .hero-copy .hero-sub{max-height:150px;overflow:hidden;transition:opacity .28s ease,transform .34s ease,max-height .34s ease,margin .34s ease}
+  .globe-panel.search-active .hero-copy{padding-top:94px}
+  .globe-panel.search-active .hero-copy h1,.globe-panel.search-active .hero-copy .hero-sub{opacity:0;transform:translateY(-42px);max-height:0;margin:0}
+  .globe-panel.search-active .hero-copy .globe-search{margin-top:0}
+  .search-results{max-height:min(42svh,220px)}
+}
 .low-load__analysis>p+p{margin-top:16px}
