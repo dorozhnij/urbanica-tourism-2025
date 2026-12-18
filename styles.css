@@ -252,7 +252,11 @@ a[href],a[href]:visited,a[href]:hover,a[href]:focus-visible,a[href] span,a[href]
 .findings-list li>a{position:absolute;inset:0;z-index:1;display:block}
 .findings-list li:hover h3{color:#FE6543}
 @media(max-width:680px){.findings-list li{grid-template-columns:34px minmax(0,1fr)}}
-.expert-quote{border:0;padding-left:0}
+.expert-quote{max-width:980px;border:0;padding-left:0}
+.expert-quote__body{max-width:850px}
+.expert-quote__body h2{margin:0 0 22px;font-size:clamp(34px,4vw,54px);line-height:1.08;letter-spacing:.005em}
+.expert-quote__body h3{margin:28px 0 10px;font-size:clamp(23px,2.7vw,34px);line-height:1.25;letter-spacing:0}
+.expert-quote__body p{margin:0 0 16px;color:var(--muted);font-size:16px;line-height:1.55}
 .research-footer{border-top:1px solid var(--line)}
 .research-footer__meta{border-top:0}
 th,td{border-bottom:0}
