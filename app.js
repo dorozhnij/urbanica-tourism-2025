@@ -116,13 +116,10 @@
     const values=data.filter(r=>r.k!==null&&r.pop>=group.min&&r.pop<group.max)
       .map(r=>r.k).sort((a,b)=>a-b);
     const n=values.length, mid=Math.floor(n/2);
-    return {...group,n,median:n%2?values[mid]:(values[mid-1]+values[mid])/2,
-      under30:values.filter(value=>value<30).length};
+    return {...group,n,median:n%2?values[mid]:(values[mid-1]+values[mid])/2};
   });
   document.getElementById('size-rows').innerHTML=sizeStats.map(group=>
     '<tr><td><strong>'+group.label+'</strong><span class="size-range">'+group.population+'</span></td><td>'+score(group.median)+'</td></tr>').join('');
   document.getElementById('size-summary').textContent='Медианная загрузка растет с '+dec(sizeStats[0].median)+
-    '% в пунктах до 10 тыс. жителей до '+dec(sizeStats[3].median)+'% в городах-миллионниках. '+
-    'Загрузка ниже 30% встречается у '+dec(100*sizeStats[0].under30/sizeStats[0].n)+
-    '% малых пунктов и у '+dec(100*sizeStats[3].under30/sizeStats[3].n)+'% миллионников.';
+    '% в пунктах до 10 тыс. жителей до '+dec(sizeStats[3].median)+'% в городах-миллионниках.';
 })();

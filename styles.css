@@ -225,6 +225,9 @@ table{letter-spacing:.01em}
 .map-card::before{content:"";position:absolute;top:var(--pointer-y,50%);left:-6px;width:10px;height:10px;transform:translateY(-50%) rotate(45deg);background:#fff;border-left:1px solid #dce4df;border-bottom:1px solid #dce4df}
 .map-card[data-side="left"]::before{left:auto;right:-6px;border:0;border-top:1px solid #dce4df;border-right:1px solid #dce4df}
 .map-card__close{position:absolute;top:7px;right:8px;width:26px;height:26px;border:0;background:transparent;color:var(--muted);font-size:20px;line-height:1;cursor:pointer}
+
+/* Keep all links the same orange, including navigation and linked labels. */
+a[href],a[href]:visited,a[href]:hover,a[href]:focus-visible,a[href] span,a[href] b{color:#FE6543!important}
 .map-card__close:hover{color:var(--ink)}
 .map-card__name{display:block;padding-right:25px;font-size:17px;font-weight:750;line-height:1.2}
 .map-card__region{display:block;margin-top:3px;color:var(--muted);font-size:12px;line-height:1.3}
