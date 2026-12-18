@@ -7,7 +7,7 @@
   <link rel="icon" href="star.svg" type="image/svg+xml">
   <meta name="description" content="Исследование загрузки коллективных средств размещения России по данным Росстата за 2025 год.">
   <title>Где в России пустуют гостиницы — Урбаника</title>
-  <link rel="stylesheet" href="styles.css?v=20261218-4">
+  <link rel="stylesheet" href="styles.css?v=20261218-5">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.16.0/dist/maplibre-gl.css">
   <script defer src="https://unpkg.com/maplibre-gl@5.16.0/dist/maplibre-gl.js"></script>
   <script defer src="data.js"></script>
@@ -115,6 +115,13 @@
     <section class="section shell" id="million">
       <div class="section-head"><h2>Рейтинг городов-миллионников</h2><p>Годовая загрузка мест в 2025 году, %</p></div>
       <div class="table-wrap ranking-table"><table><thead><tr><th>№</th><th>Город</th><th>Загрузка мест, %</th></tr></thead><tbody id="million-rows"></tbody></table></div>
+      <div class="million-analysis">
+        <h3>Что показывает рейтинг</h3>
+        <p><strong>Москва и Пермь почти сравнялись по загрузке.</strong> У Москвы показатель 46,7%, у Перми — 46,4%. При этом в Москве за год размещено 12 874 648 человек, а в Перми — 404 386. Близкий процент не означает одинаковый масштаб турпотока: коэффициент сопоставляет число ночевок с числом доступных мест.</p>
+        <p><strong>Петербург находится в середине списка.</strong> Его загрузка составляет 37,8% — на 8,9 процентного пункта ниже московской. По одному годовому показателю нельзя сказать, связана ли разница с сезонностью, размером фонда или структурой поездок. Для ответа нужны помесячные данные о ночевках и местах.</p>
+        <p><strong>Три миллионника имеют загрузку ниже 30%:</strong> Самара — 28,9%, Краснодар — 26,9%, Красноярск — 23,9%. Это не свидетельство отсутствия гостей. Рейтинг показывает использование мест за весь год, а не загрузку в пиковые даты или число посетителей города.</p>
+        <p class="million-analysis__context">В географии туризма города рассматривают через сочетание туристских ресурсов, потоков, маршрутов и сервиса. Разные цели поездок могут поддерживать спрос в течение года, но наш рейтинг не измеряет их вклад для каждого миллионника. <a href="https://press.psu.ru/index.php/geogr/article/view/2886" target="_blank" rel="noopener noreferrer">Тархов, 2019</a> · <a href="https://press.psu.ru/index.php/geogr/article/view/3281" target="_blank" rel="noopener noreferrer">Зырянов, 2020</a></p>
+      </div>
       <p class="footnote">Для Уфы и Челябинска показатель загрузки мест не опубликован.</p>
     </section>
     <section class="section expert-commentary" id="commentary" aria-label="Комментарий Федора Конькова">
@@ -131,8 +138,8 @@
     <section class="section muted-section" id="method">
       <div class="shell method">
         <div class="section-head"><h2>Методология</h2></div>
-        <p>Коэффициент использования наличных мест (коэффициент загрузки) рассчитывается как число ночевок / (число мест × 365) × 100%. На карте показан опубликованный Росстатом годовой коэффициент. Он относится к местам, а не к проданным номерам.</p>
-        <p class="source-links"><a href="https://rosstat.gov.ru/storage/mediabank/met_462-09092025.pdf">Методология Росстата</a><a href="https://rosstat.gov.ru/storage/mediabank/Platnoe_obsluj_2025.pdf#page=75">Определения Росстата</a><a href="https://rosstat.gov.ru/vpn/2020">Перепись населения · Росстат</a></p>
+        <p>Коэффициент использования наличных мест (коэффициент загрузки) рассчитывается как число ночевок / (число мест × 365) × 100%. На карте показан опубликованный Росстатом годовой коэффициент. Он относится к местам, а не к проданным номерам. В выборку вошли только коллективные средства размещения. Аренда отдельных частных домов и квартир — как официальная, так и неофициальная — в статистику КСР не входит.</p>
+        <p class="source-links"><a href="https://rosstat.gov.ru/storage/mediabank/met_462-09092025.pdf">Методология Росстата</a><a href="https://rosstat.gov.ru/storage/mediabank/Platnoe_obsluj_2025.pdf#page=75">Определения Росстата</a><a href="https://23.rosstat.gov.ru/storage/mediabank/%D0%A0%D0%B0%D0%B7%D1%8A%D1%8F%D1%81%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%9A%D0%A1%D0%A0-2025%281%29.htm">Разъяснение Росстата по форме 1-КСР</a><a href="https://rosstat.gov.ru/vpn/2020">Перепись населения · Росстат</a></p>
       </div>
     </section>
   </main>
