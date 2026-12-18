@@ -236,19 +236,12 @@ a[href],a[href]:visited,a[href]:hover,a[href]:focus-visible,a[href] span,a[href]
 .map-card__metric--load b{font-size:21px;color:var(--accent)}
 .map-card__metric:last-child{padding-bottom:0}
 
-/* One rhythm for the research chapters: heading, data, then explanation. */
+/* Consistent spacing and chapter boundaries across the research. */
 .globe-panel{border-bottom:0}
 #findings,#low-load,#size,#million,#commentary,#method{border:0;border-top:1px solid var(--line)}
 .section-head,.low-load .section-head{max-width:980px;margin-bottom:28px}
 .section-head h2{font-size:clamp(34px,4vw,54px)}
 .section-head p{font-size:16px;line-height:1.55}
-.load-chart{max-width:980px}
-.load-chart__caption{display:flex;align-items:baseline;gap:15px;margin-bottom:15px}
-.load-chart__caption strong{font-size:clamp(40px,5vw,62px);line-height:1;font-variant-numeric:tabular-nums;color:var(--ink)}
-.load-chart__caption span{font-size:16px;color:var(--muted)}
-.load-chart__bar{height:28px;background:#f0f1ee;border-radius:4px;overflow:hidden}
-.load-chart__bar span{display:block;width:68.1%;height:100%;background:var(--accent)}
-.load-chart__axis{display:flex;justify-content:space-between;margin-top:6px;color:var(--muted);font-size:12px}
 .low-load__analysis,.size-explanation,.million-analysis{max-width:980px;margin-top:42px}
 .low-load__analysis h3,.size-explanation>h3,.million-analysis h3{margin:0 0 12px;font-size:clamp(23px,2.7vw,34px);line-height:1.25;letter-spacing:0}
 .low-load__analysis>p,.size-explanation>p,.million-analysis>p{max-width:850px;color:var(--muted);font-size:16px;line-height:1.55}
@@ -264,4 +257,8 @@ a[href],a[href]:visited,a[href]:hover,a[href]:focus-visible,a[href] span,a[href]
 .research-footer{border-top:1px solid var(--line)}
 .research-footer__meta{border-top:0}
 th,td{border-bottom:0}
-@media(max-width:680px){.load-chart__caption{display:block}.load-chart__caption span{display:block;margin-top:7px}.low-load__analysis,.size-explanation,.million-analysis{margin-top:34px}}
+/* Match explanatory typography across the research chapters. */
+.low-load__reasons p,.size-explanation__grid p,.region-concentration>p,.method>p:not(.source-links){max-width:850px;color:var(--muted);font-size:16px;line-height:1.55}
+.low-load__reasons h4,.size-explanation__grid h4{font-size:19px;line-height:1.25;color:var(--ink)}
+.region-concentration h3{margin-bottom:12px}
+@media(max-width:680px){.low-load__analysis,.size-explanation,.million-analysis{margin-top:34px}}
