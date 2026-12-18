@@ -22,21 +22,27 @@
       this.hit = [];
       this.selected = null;
       this.ready = false;
+      this.reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const host = canvas.parentElement;
       canvas.hidden = true;
       const mapNode = document.createElement('div');
       mapNode.className = 'tile-map';
       host.prepend(mapNode);
+      mapNode.addEventListener('pointerdown', () => {this.interacted = true;}, {passive:true});
+      mapNode.addEventListener('wheel', () => {this.interacted = true;}, {passive:true});
+      const topPadding = () => Math.min(320, Math.round(host.clientHeight * .34));
       this.map = new maplibregl.Map({
         container: mapNode,
         style: 'https://tiles.openfreemap.org/styles/positron',
-        center: [90, 56], zoom: 1.32, maxZoom: 18,
+        center: this.reduceMotion ? [90, 56] : [155, 54],
+        zoom: this.reduceMotion ? 1.32 : 1.08, maxZoom: 18,
         projection: {type: 'globe'},
         attributionControl: {
           compact: true,
           customAttribution: '<a href="https://maplibre.org/" target="_blank" rel="noopener noreferrer">MapLibre</a>'
         }
       });
+      this.map.setPadding({top: topPadding(), right: 0, bottom: 0, left: 0});
       const attribution = mapNode.querySelector('.maplibregl-ctrl-attrib');
       if (attribution) {
         attribution.open = false;
@@ -56,7 +62,16 @@
         }
         this.addPoints();
       });
-      this.map.on('load', () => this.ready = true);
+      this.map.on('load', () => {
+        this.ready = true;
+        requestAnimationFrame(() => {
+          mapNode.classList.add('is-visible');
+          if (!this.reduceMotion && !this.interacted) {
+            this.map.easeTo({center:[90,56],zoom:1.32,duration:2800,
+              easing:t=>1-Math.pow(1-t,3)});
+          }
+        });
+      });
       this.map.on('click', e => {
         const p = this.pick(e.point);
         if (p) this.select(p, false);
@@ -72,7 +87,12 @@
       this.overlay = overlay;
       this.ctx = overlay.getContext('2d');
       this.map.on('render', () => this.drawRings());
-      new ResizeObserver(() => { this.map.resize(); this.drawRings(); }).observe(mapNode);
+      new ResizeObserver(() => {
+        this.map.resize();
+        const top = topPadding();
+        if (this.map.getPadding().top !== top) this.map.setPadding({top, right: 0, bottom: 0, left: 0});
+        this.drawRings();
+      }).observe(mapNode);
     }
     addPoints() {
       if (this.map.getSource('tourism')) return;
@@ -168,7 +188,7 @@
       }
       return best;
     }
-    zoomBy(f) {this.map.easeTo({zoom:clamp(this.map.getZoom()+Math.log2(f)*1.8,0,18),duration:280});}
+    zoomBy(f) {this.interacted=true;this.map.easeTo({zoom:clamp(this.map.getZoom()+Math.log2(f)*1.8,0,18),duration:280});}
     clearSelection() {
       const previousId=this.selected?.id;
       this.selected=null;
@@ -177,10 +197,12 @@
       this.drawRings();
     }
     reset() {
+      this.interacted=true;
       this.clearSelection();
       this.map.flyTo({center:[90,56],zoom:1.32,duration:800});
     }
     select(p, center=true) {
+      this.interacted=true;
       const previousId=this.selected?.id;
       this.selected=p;
       this.syncSelection(previousId);

@@ -154,7 +154,7 @@ body{letter-spacing:.01em}
 h3,.findings-list h3,.intro-inner p{letter-spacing:.005em}
 table{letter-spacing:.01em}
 .low-load .section-head{max-width:900px}
-.low-load__reasons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;margin-top:35px}
+.low-load__reasons{display:grid;grid-template-columns:1fr;max-width:850px;gap:26px;margin-top:35px}
 .low-load__reasons>div{border-top:2px solid var(--accent);padding-top:17px}
 .low-load__reasons h3{margin-bottom:10px;font-size:23px;letter-spacing:0}
 .low-load__reasons p{color:var(--muted);font-size:15px;line-height:1.55}
@@ -240,7 +240,7 @@ a[href],a[href]:visited,a[href]:hover,a[href]:focus-visible,a[href] span,a[href]
 .low-load__analysis,.size-explanation,.million-analysis{max-width:980px;margin-top:42px}
 .low-load__analysis h3,.size-explanation>h3,.million-analysis h3{margin:0 0 12px;font-size:clamp(23px,2.7vw,34px);line-height:1.25;letter-spacing:0}
 .low-load__analysis>p,.size-explanation>p,.million-analysis>p{max-width:850px;color:var(--muted);font-size:16px;line-height:1.55}
-.low-load__reasons{max-width:980px;margin-top:24px}
+.low-load__reasons{max-width:850px;margin-top:24px}
 .low-load__reasons>div,.size-explanation__grid>div{border:0;padding-top:0}
 .low-load__reasons h4{margin:0 0 8px;font-size:19px;line-height:1.25}
 .size-explanation__grid{grid-template-columns:1fr;max-width:850px;gap:24px;margin-top:26px}
@@ -265,4 +265,10 @@ th,td{border-bottom:0}
 .header a.brand[href],.header nav a[href],.research-footer,.research-footer a[href]{color:#000!important}
 .research-footer__mark span{color:var(--accent)}
 .header a.brand[href] span{color:#FE6543!important}
+.hero-layer::before{content:"";position:absolute;top:-10px;left:50%;width:min(1080px,100vw);height:min(430px,48svh);transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse farthest-corner at center,rgba(255,255,255,.92) 0%,rgba(255,255,255,.72) 35%,rgba(255,255,255,0) 71%);pointer-events:none}
+.hero-copy{z-index:1}
+@media(max-width:680px){.hero-layer::before{top:35px;height:min(360px,50svh)}}
+.canvas-wrap .tile-map,.canvas-wrap canvas#globe{opacity:0;transition:opacity 900ms ease}
+.canvas-wrap .tile-map.is-visible,.canvas-wrap canvas#globe.is-visible{opacity:1}
+@media(prefers-reduced-motion:reduce){.canvas-wrap .tile-map,.canvas-wrap canvas#globe{opacity:1;transition:none}}
 .low-load__analysis>p+p{margin-top:16px}

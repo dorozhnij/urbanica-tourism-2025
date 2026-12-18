@@ -33,10 +33,29 @@
       this.card = document.getElementById('map-card');
       this.search = document.querySelector('.globe-search');
       this.selected = null; this.hit = []; this.drag = null;
+      this.introActive = false;
       this.reset();
+      const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if(!reduceMotion){
+        this.lon=155;this.lat=54;this.zoom=.84;this.introActive=true;this.schedule();
+        this.introTimer=setTimeout(()=>{
+          const start=performance.now();
+          const step=now=>{
+            if(!this.introActive)return;
+            const t=Math.min(1,(now-start)/2800),ease=1-Math.pow(1-t,3);
+            this.lon=155-65*ease;this.lat=54+2*ease;this.zoom=.84+.16*ease;
+            this.schedule();
+            if(t<1)this.introFrame=requestAnimationFrame(step);
+            else this.introActive=false;
+          };
+          this.introFrame=requestAnimationFrame(step);
+        },180);
+      }
+      requestAnimationFrame(()=>canvas.classList.add('is-visible'));
       new ResizeObserver(() => this.resize()).observe(canvas);
       canvas.addEventListener('pointerdown', e => {
         if (e.button !== 0) return;
+        this.cancelIntro();
         this.drag = {x:e.clientX, y:e.clientY, lon:this.lon, lat:this.lat, moved:false};
         canvas.setPointerCapture(e.pointerId); canvas.classList.add('dragging');
       });
@@ -62,15 +81,17 @@
       canvas.addEventListener('wheel', e => {
         const zone = canvas.getBoundingClientRect();
         if (e.clientY > zone.bottom - Math.max(140, zone.height * .24) && !e.ctrlKey) return;
+        this.cancelIntro();
         e.preventDefault(); this.zoomBy(e.deltaY<0?1.32:1/1.32);
       },{passive:false});
       canvas.addEventListener('keydown', e => {
         const dirs={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,8],ArrowDown:[0,-8]};
-        if(dirs[e.key]){e.preventDefault();this.lon=wrap(this.lon+dirs[e.key][0]);this.lat=clamp(this.lat+dirs[e.key][1],-85,85);this.schedule();}
+        if(dirs[e.key]){e.preventDefault();this.cancelIntro();this.lon=wrap(this.lon+dirs[e.key][0]);this.lat=clamp(this.lat+dirs[e.key][1],-85,85);this.schedule();}
         else if(['+','=','-'].includes(e.key)){e.preventDefault();this.zoomBy(e.key==='-'?1/1.45:1.45);}
       });
     }
-    reset() {this.lon=90;this.lat=56;this.zoom=1;this.selected=null;this.card.hidden=true;this.resize();}
+    cancelIntro() {this.introActive=false;clearTimeout(this.introTimer);cancelAnimationFrame(this.introFrame);}
+    reset() {this.cancelIntro();this.lon=90;this.lat=56;this.zoom=1;this.selected=null;this.card.hidden=true;this.resize();}
     clearSelection() {this.selected=null;this.card.hidden=true;this.schedule();}
     resize() {
       const r=this.canvas.getBoundingClientRect(), dpr=Math.min(window.devicePixelRatio||1,2);
@@ -79,8 +100,9 @@
       this.canvas.width=Math.round(r.width*dpr);this.canvas.height=Math.round(r.height*dpr);
       this.schedule();
     }
-    zoomBy(f) {this.zoom=clamp(this.zoom*f,.72,12);this.schedule();}
+    zoomBy(f) {this.cancelIntro();this.zoom=clamp(this.zoom*f,.72,12);this.schedule();}
     select(p, center=true) {
+      this.cancelIntro();
       this.selected=p;
       if(center && Number.isFinite(p.lat) && Number.isFinite(p.lon)){this.lat=clamp(p.lat,-85,85);this.lon=p.lon;this.zoom=Math.max(this.zoom,3.2);}
       this.onSelect(p);this.schedule();
@@ -156,7 +178,7 @@
       if(!this.w)return;
       const c=this.ctx, w=this.w,h=this.h;
       c.setTransform(this.dpr,0,0,this.dpr,0,0);c.clearRect(0,0,w,h);
-      this.cx=w*.5;this.cy=w<681?h*.60:h*.51;this.radius=Math.min(h*(w<681?.38:.42),w*(w<681?.52:.35))*this.zoom;
+      this.cx=w*.5;this.cy=w<681?h*.68:h*.66;this.radius=Math.min(h*(w<681?.38:.42),w*(w<681?.52:.35))*this.zoom;
       const x=this.cx,y=this.cy,r=this.radius;
       c.save();c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.clip();
       const ocean=c.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r*1.1);
