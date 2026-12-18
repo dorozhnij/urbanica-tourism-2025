@@ -207,6 +207,7 @@ table{letter-spacing:.01em}
 .size-table table{width:100%;table-layout:fixed}
 .size-table th{white-space:normal;line-height:1.3}
 .size-table th:first-child,.size-table td:first-child{width:40%}
+.size-table .size-range{display:block;margin-top:3px;color:var(--muted);font-size:13px;font-weight:400}
 .size-table .score{width:min(100%,400px);min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:12px;align-items:center}
 .size-table .score i{width:100%;height:8px}
 .size-table .score b{text-align:right;font-size:15px}

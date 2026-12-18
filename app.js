@@ -107,10 +107,10 @@
   document.getElementById('million-rows').innerHTML=millionRows.map((r,i)=>
     '<tr><td>'+(i+1)+'</td><td>'+cityLabel(r)+'</td><td>'+score(r.k)+'</td></tr>').join('');
   const sizeGroups=[
-    {label:'Малые населенные пункты',min:100,max:10000},
-    {label:'Средние населенные пункты',min:10000,max:100000},
-    {label:'Крупные населенные пункты',min:100000,max:1000000},
-    {label:'Города-миллионники',min:1000000,max:Infinity}
+    {label:'Малые населенные пункты',population:'100–9999 жителей',min:100,max:10000},
+    {label:'Средние населенные пункты',population:'10–99 тыс. жителей',min:10000,max:100000},
+    {label:'Крупные населенные пункты',population:'100–999 тыс. жителей',min:100000,max:1000000},
+    {label:'Города-миллионники',population:'от 1 млн жителей',min:1000000,max:Infinity}
   ];
   const sizeStats=sizeGroups.map(group=>{
     const values=data.filter(r=>r.k!==null&&r.pop>=group.min&&r.pop<group.max)
@@ -120,7 +120,7 @@
       under30:values.filter(value=>value<30).length};
   });
   document.getElementById('size-rows').innerHTML=sizeStats.map(group=>
-    '<tr><td><strong>'+group.label+'</strong></td><td>'+score(group.median)+'</td></tr>').join('');
+    '<tr><td><strong>'+group.label+'</strong><span class="size-range">'+group.population+'</span></td><td>'+score(group.median)+'</td></tr>').join('');
   document.getElementById('size-summary').textContent='Медианная загрузка растет с '+dec(sizeStats[0].median)+
     '% в пунктах до 10 тыс. жителей до '+dec(sizeStats[3].median)+'% в городах-миллионниках. '+
     'Загрузка ниже 30% встречается у '+dec(100*sizeStats[0].under30/sizeStats[0].n)+
