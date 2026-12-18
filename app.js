@@ -4,7 +4,7 @@
   const byId = new Map(data.map(r => [r.id, r]));
   const grouped = new Intl.NumberFormat('ru-RU');
   const fmt = {format: v => Math.abs(Number(v)) < 10000 ? String(v) : grouped.format(v)};
-  const dec = (v, n=1) => new Intl.NumberFormat('ru-RU',{minimumFractionDigits:n,maximumFractionDigits:n}).format(v);
+  const dec = (v, n=1) => new Intl.NumberFormat('ru-RU',{minimumFractionDigits:0,maximumFractionDigits:n}).format(v);
   const plain = s => String(s ?? '').replaceAll('ё','е').replaceAll('Ё','Е');
   const esc = s => plain(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const mapped = r => Number.isFinite(r.lat) && Number.isFinite(r.lon);
