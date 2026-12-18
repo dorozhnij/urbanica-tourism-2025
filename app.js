@@ -107,7 +107,7 @@
   document.getElementById('million-rows').innerHTML=millionRows.map((r,i)=>
     '<tr><td>'+(i+1)+'</td><td>'+cityLabel(r)+'</td><td>'+score(r.k)+'</td></tr>').join('');
   const sizeGroups=[
-    {label:'Малые населенные пункты',population:'100–9999 жителей',min:100,max:10000},
+    {label:'Малые населенные пункты',population:'до 10 000 жителей',min:100,max:10000},
     {label:'Средние населенные пункты',population:'10–99 тыс. жителей',min:10000,max:100000},
     {label:'Крупные населенные пункты',population:'100–999 тыс. жителей',min:100000,max:1000000},
     {label:'Города-миллионники',population:'от 1 млн жителей',min:1000000,max:Infinity}

@@ -24,9 +24,9 @@
 }
 
 /* Map-led layout inspired by the Urbanica research format. */
-:root{--bg:#fafaf8;--paper:#fff;--ink:#252a2a;--muted:#626d70;--line:#e4e9e7;--accent:#f46b45;--deep:#b94f35;--soft:#fff1ea;--max:1120px}
+:root{--bg:#fff;--paper:#fff;--ink:#252a2a;--muted:#626d70;--line:#e4e9e7;--accent:#f46b45;--deep:#b94f35;--soft:#fff1ea;--max:1120px}
 body{background:var(--bg)}
-.header{background:rgba(250,250,248,.94);border-bottom:1px solid #e8ecea}
+.header{background:rgba(255,255,255,.94);border-bottom:1px solid #e8ecea}
 .header-inner{height:60px}.brand{font-size:21px}.brand span{color:var(--accent)}
 nav a{font-size:12px;font-weight:550}.year{font-weight:550}
 .hero{display:block;min-height:0;padding:0}
@@ -53,7 +53,7 @@ nav a{font-size:12px;font-weight:550}.year{font-weight:550}
 .map-card{position:absolute;right:0;top:24px;width:min(350px,35vw);box-shadow:0 8px 26px #2c41331a;background:#fff;border-radius:4px;pointer-events:auto}
 .map-card b{color:var(--deep)}
 .map-tip{z-index:4}
-.intro-band,.muted-section{background:#f3f5f3}
+.intro-band,.muted-section{background:#fff}
 .intro-inner{grid-template-columns:1fr 2fr;padding-block:30px}
 .intro-inner p{font-size:16px;color:#404b4d}
 .section{padding-block:85px}
@@ -84,13 +84,13 @@ th{background:#f4f6f5}tbody tr:hover{background:#faf9f5}
 }
 
 /* Match the map-first research page's alignment and interactions. */
-.header{position:absolute;inset:0 0 auto;z-index:20;background:rgba(250,250,248,.92);border-bottom:1px solid #dfe6e2;backdrop-filter:blur(14px)}
+.header{position:absolute;inset:0 0 auto;z-index:20;background:rgba(255,255,255,.92);border-bottom:1px solid #dfe6e2;backdrop-filter:blur(14px)}
 .header-inner{width:100%;height:64px;padding-inline:clamp(20px,4.5vw,64px);justify-content:space-between}
 .brand{font-size:23px;letter-spacing:-.045em}
 .brand span{color:var(--accent);font-weight:800;letter-spacing:0}
 .header nav{margin-left:auto;gap:40px}
 .header nav a{font-size:14px;font-weight:600;color:#4f5b5c}
-.globe-panel{height:100svh;min-height:640px;max-height:none;background:radial-gradient(circle at 50% 62%,#fff 0%,#f6f9f8 50%,#edf3f0 100%)}
+.globe-panel{height:100svh;min-height:640px;max-height:none;background:#fff}
 .hero-copy{top:0;left:50%;transform:translateX(-50%);width:min(720px,100%);height:auto;padding-top:clamp(106px,12vh,142px);display:flex;flex-direction:column;align-items:center;text-align:center}
 .hero-copy h1{max-width:16ch;margin:0;font-size:clamp(38px,3.8vw,57px);font-weight:800;line-height:1;letter-spacing:-.055em}
 .hero-sub{max-width:49ch;margin:15px 0 0;font-size:clamp(15px,1.3vw,19px);line-height:1.45;font-weight:430;letter-spacing:0;color:#516062}
@@ -138,7 +138,7 @@ th{background:#f4f6f5}tbody tr:hover{background:#faf9f5}
 .maplibregl-ctrl-attrib{font-size:10px!important;background:rgba(255,255,255,.82)!important}
 .maplibregl-control-container{font-family:inherit}
 .canvas-wrap .tile-map.maplibregl-map{position:absolute!important;inset:0;width:100%;height:100%}
-.research-footer{padding:64px 0 42px;border-top:2px solid var(--accent);background:#fafaf8;color:var(--ink)}
+.research-footer{padding:64px 0 42px;border-top:2px solid var(--accent);background:#fff;color:var(--ink)}
 .research-footer__main{display:flex;align-items:flex-start;justify-content:space-between;gap:40px;padding-bottom:64px}
 .research-footer__mark{max-width:10ch;font-size:31px;font-weight:800;letter-spacing:-.04em;line-height:1;text-decoration:none}
 .research-footer__nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:24px}
@@ -183,7 +183,7 @@ table{letter-spacing:.01em}
 .region-concentration>p{max-width:800px;margin:0;color:var(--muted);font-size:16px;line-height:1.55}
 @media(max-width:680px){.region-concentration{margin-top:36px}}
 
-.expert-commentary{background:#fafaf8;border-block:1px solid var(--line)}
+.expert-commentary{background:#fff;border-block:1px solid var(--line)}
 .expert-quote{max-width:760px;margin:0;padding-left:30px;border-left:4px solid var(--accent)}
 .expert-quote__author{display:flex;align-items:center;gap:18px;margin-bottom:26px}
 .expert-quote__author img{width:72px;height:72px;flex:none;object-fit:cover;border-radius:50%}
