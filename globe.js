@@ -64,7 +64,7 @@
             this.map.setLayoutProperty(layer.id, 'visibility', 'none');
           }
           if (layer.type === 'symbol' && layer['source-layer'] === 'place' &&
-              ['label_other', 'label_village', 'label_town', 'label_city', 'label_city_capital'].includes(layer.id)) {
+              ['label_other', 'label_village', 'label_town', 'label_state', 'label_city', 'label_city_capital'].includes(layer.id)) {
             this.map.setLayoutProperty(layer.id, 'text-field',
               ['coalesce', ['get', 'name:ru'], ['get', 'name']]);
           }
