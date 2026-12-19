@@ -60,6 +60,18 @@
           if (layer.type === 'line' && /boundary|admin|border|country/i.test(layer.id)) {
             this.map.setLayoutProperty(layer.id, 'visibility', 'none');
           }
+          if (layer.type === 'symbol' && /(?:^|[-_])country(?:[-_]|$)/i.test(layer.id)) {
+            this.map.setLayoutProperty(layer.id, 'visibility', 'none');
+          }
+          if (layer.type === 'symbol' && layer['source-layer'] === 'place' &&
+              ['label_other', 'label_village', 'label_town', 'label_city', 'label_city_capital'].includes(layer.id)) {
+            this.map.setLayoutProperty(layer.id, 'text-field',
+              ['coalesce', ['get', 'name:ru'], ['get', 'name']]);
+          }
+          if (layer.type === 'symbol' && layer['source-layer'] === 'water_name') {
+            this.map.setFilter(layer.id, ['all', layer.filter || true,
+              ['match', ['get', 'class'], ['sea', 'ocean', 'bay', 'strait'], false, true]]);
+          }
         }
         this.addPoints();
       });
